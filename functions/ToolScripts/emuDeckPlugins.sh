@@ -26,7 +26,7 @@ Plugins_checkPassword(){
         #does it have a pass?
         status=$(passwd -S "$(whoami)" | awk '{print $2}')
         if [[ "$status" == "P" ]]; then
-            read -r PASS <<< $(zenity --title="Decky Installer" --width=300 --height=100 --entry --hide-text --text="Enter your sudo/admin password so we can install Decky with the best plugins for emulation")
+            PASS=$(zenity --title="Decky Installer" --width=300 --height=100 --entry --hide-text --text="Enter password")
             if [[ $? -eq 1 ]] || [[ $? -eq 5 ]]; then
                 exit 1
             fi
